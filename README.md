@@ -124,21 +124,34 @@ layout/theme.liquid
 assets/theme.css
 templates/index.json
 templates/product.json
+templates/collection.json
+templates/cart.json
 sections/hero.liquid
+sections/category-showcase.liquid
 sections/featured-collection.liquid
+sections/editorial-banner.liquid
+sections/fabric-story.liquid
 sections/main-product.liquid
+sections/main-collection.liquid
+sections/main-cart.liquid
+sections/service-strip.liquid
 snippets/product-card.liquid
 config/settings_schema.json
 locales/en.default.json
+assets/theme.css
+assets/theme.js
 ```
 
 Most common files to edit:
 
-- Homepage sections: `sections/hero.liquid`, `sections/featured-collection.liquid`
+- Homepage sections: `sections/hero.liquid`, `sections/category-showcase.liquid`, `sections/featured-collection.liquid`, `sections/editorial-banner.liquid`, `sections/fabric-story.liquid`, `sections/service-strip.liquid`
 - Homepage layout and section order: `templates/index.json`
 - Product page: `sections/main-product.liquid`
+- Collection page and filters: `sections/main-collection.liquid`
+- Cart page and order flow: `sections/main-cart.liquid`
 - Product card snippet: `snippets/product-card.liquid`
 - CSS and design: `assets/theme.css`
+- Carousel and interaction scripts: `assets/theme.js`
 - Text and translations: `locales/en.default.json`
 
 ## 6. Start Local Theme Preview
@@ -172,6 +185,37 @@ https://g3nq4x-eu.myshopify.com/admin/themes/.../editor?hr=9292
 ```
 
 Keep the PowerShell window open. The local preview runs only while this process is active.
+
+### Local Preview vs Live Storefront
+
+These two URLs are different:
+
+```text
+http://127.0.0.1:9292
+https://g3nq4x-eu.myshopify.com
+```
+
+`http://127.0.0.1:9292` is the local Shopify CLI development server. It shows your local files and updates while `shopify theme dev` is running.
+
+`https://g3nq4x-eu.myshopify.com` is the actual Shopify storefront. It does not update automatically when you edit local files.
+
+To update the live storefront, you must push or publish the theme.
+
+### Restart After Adding New Files
+
+If you add a new section, template, or asset file, restart the dev server:
+
+```powershell
+Ctrl + C
+shopify theme dev --store g3nq4x-eu.myshopify.com
+```
+
+This prevents upload errors such as:
+
+```text
+Section type 'main-cart' does not refer to an existing section file
+Section type 'main-collection' does not refer to an existing section file
+```
 
 ## 7. Fix Common Authentication Errors
 
@@ -265,15 +309,56 @@ Basic section example:
 
 Then add the section to `templates/index.json`.
 
-## 11. Push the Theme to Shopify
+## 11. Push and Publish the Theme to Shopify
 
-When the theme is ready, upload it:
+Before pushing, run validation:
+
+```powershell
+shopify theme check
+```
+
+### Safe Option: Push as Unpublished
+
+This uploads the theme as a draft/unpublished theme. It will not replace the live storefront:
+
+```powershell
+shopify theme push --unpublished --store g3nq4x-eu.myshopify.com
+```
+
+After pushing, preview the uploaded theme in Shopify Admin:
+
+```text
+Shopify Admin > Online Store > Themes
+```
+
+When it looks correct, publish it:
+
+```powershell
+shopify theme publish --store g3nq4x-eu.myshopify.com
+```
+
+### Normal Push
+
+This uploads local files and lets Shopify CLI ask which theme to update:
 
 ```powershell
 shopify theme push --store g3nq4x-eu.myshopify.com
 ```
 
-You can push it as an unpublished theme first. Preview it before publishing live.
+### Direct Live Update
+
+This overwrites the current live theme. Use it only when you are sure:
+
+```powershell
+shopify theme push --live --allow-live --store g3nq4x-eu.myshopify.com
+```
+
+If the live website still does not show your changes, check these:
+
+- You pushed to the correct store: `g3nq4x-eu.myshopify.com`
+- You pushed to the live theme, or published the uploaded draft theme
+- Browser cache is not showing an old version
+- `shopify theme dev` local preview is not being confused with the live storefront
 
 ## 12. Useful Commands
 
@@ -283,6 +368,9 @@ shopify theme dev --store g3nq4x-eu.myshopify.com
 shopify theme list --store g3nq4x-eu.myshopify.com
 shopify theme pull --store g3nq4x-eu.myshopify.com
 shopify theme push --store g3nq4x-eu.myshopify.com
+shopify theme push --unpublished --store g3nq4x-eu.myshopify.com
+shopify theme publish --store g3nq4x-eu.myshopify.com
+shopify theme push --live --allow-live --store g3nq4x-eu.myshopify.com
 shopify auth logout
 ```
 
@@ -291,5 +379,7 @@ shopify auth logout
 - VS Code Agent Plugins and Codex Desktop plugins are separate.
 - The Shopify plugin can help with validation and guidance, but Shopify CLI is required for local preview.
 - Closing the terminal stops the local theme preview.
+- Local preview changes do not automatically update the live Shopify storefront.
+- Use `shopify theme push` and `shopify theme publish` to update the live store.
 - If the store password is incorrect, the CLI will ask again.
 - Theme development requires a store owner, staff, or collaborator account with theme permissions.
