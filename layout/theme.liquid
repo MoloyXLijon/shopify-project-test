@@ -16,13 +16,36 @@
     <a class="skip-link" href="#MainContent">{{ 'accessibility.skip_to_content' | t }}</a>
 
     <header class="site-header">
-      <a class="site-header__brand" href="{{ routes.root_url }}">{{ shop.name }}</a>
+      <a class="site-header__brand" href="{{ routes.root_url }}" aria-label="{{ shop.name }}">
+        <span class="site-header__logo">ZARIYA</span>
+        <span class="site-header__tagline">Heritage Wear</span>
+      </a>
 
       <nav class="site-header__nav" aria-label="Main navigation">
-        <a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a>
-        <a href="{{ routes.all_products_collection_url }}">{{ 'general.shop' | t }}</a>
-        <a href="{{ routes.cart_url }}">{{ 'general.cart' | t }} ({{ cart.item_count }})</a>
+        <a href="{{ routes.all_products_collection_url }}?filter.p.tag=occasion">Occasion</a>
+        <a href="{{ routes.all_products_collection_url }}?filter.p.tag=color">Color</a>
+        <a href="{{ routes.all_products_collection_url }}?filter.p.tag=fabric">Fabric</a>
+        <a href="{{ routes.all_products_collection_url }}?filter.p.tag=region">Region</a>
+        <a href="{{ routes.all_products_collection_url }}?filter.p.tag=bridal">Bridal</a>
+        <a href="{{ routes.all_products_collection_url }}?filter.p.tag=eid">Eid</a>
+        <a href="{{ routes.all_products_collection_url }}?filter.p.tag=puja">Puja</a>
+        <a href="{{ routes.all_products_collection_url }}">Everyday</a>
       </nav>
+
+      <div class="site-header__tools" aria-label="Store tools">
+        <a class="icon-link" href="{{ routes.search_url }}" aria-label="Search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 4 4"></path></svg>
+        </a>
+        <a class="icon-link" href="/pages/wishlist" aria-label="Wishlist">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"></path></svg>
+        </a>
+        <a class="icon-link" href="{{ routes.account_url }}" aria-label="Account">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21a8 8 0 0 0-16 0"></path><circle cx="12" cy="7" r="4"></circle></svg>
+        </a>
+        <a class="icon-link" href="{{ routes.cart_url }}" aria-label="Cart">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 13H7L6 8Z"></path><path d="M9 8a3 3 0 0 1 6 0"></path></svg>
+        </a>
+      </div>
     </header>
 
     <main id="MainContent" class="main-content" role="main">
@@ -30,7 +53,8 @@
     </main>
 
     <footer class="site-footer">
-      <p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}</p>
+      <p>&copy; {{ 'now' | date: '%Y' }} ZARIYA Heritage Wear</p>
     </footer>
+    <script src="{{ 'theme.js' | asset_url }}" defer></script>
   </body>
 </html>

@@ -1,0 +1,63 @@
+<section class="service-strip">
+  {% for block in section.blocks %}
+    <div class="service-strip__item" {{ block.shopify_attributes }}>
+      <strong>{{ block.settings.title }}</strong>
+      <span>{{ block.settings.text }}</span>
+    </div>
+  {% endfor %}
+</section>
+
+{% schema %}
+{
+  "name": "Service strip",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "service",
+      "name": "Service",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Secure checkout"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Protected payment flow"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Service strip",
+      "blocks": [
+        {
+          "type": "service",
+          "settings": {
+            "title": "Matching sets",
+            "text": "Dupatta and bottom pairings"
+          }
+        },
+        {
+          "type": "service",
+          "settings": {
+            "title": "Easy exchange",
+            "text": "Size support after delivery"
+          }
+        },
+        {
+          "type": "service",
+          "settings": {
+            "title": "Gift ready",
+            "text": "Elegant heritage packaging"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -3,23 +3,159 @@
     "hero": {
       "type": "hero",
       "settings": {
-        "heading": "Fresh finds for everyday living",
-        "text": "Build a storefront with clean sections, product cards, and Shopify-native theme settings.",
-        "button_label": "Shop products",
-        "button_link": "/collections/all"
+        "heading": "Featured heritage looks",
+        "hint_text": "Swipe or drag left/right to browse the rack",
+        "compare_label": "Quick compare",
+        "compare_link": "/collections/all",
+        "dupatta_label": "See matching dupatta",
+        "dupatta_link": "/collections/all",
+        "bottom_label": "See matching bottom",
+        "bottom_link": "/collections/all",
+        "filters": "Jamdani, Lawn, Silk, Cotton, Muslin, Embroidered, More"
       }
+    },
+    "category_showcase": {
+      "type": "category-showcase",
+      "settings": {
+        "kicker": "Shop by mood",
+        "heading": "Heritage edits for every moment"
+      },
+      "blocks": {
+        "occasion": {
+          "type": "category",
+          "settings": {
+            "title": "Occasion",
+            "text": "Festive-ready silhouettes",
+            "link": "/collections/all?filter.p.tag=occasion"
+          }
+        },
+        "bridal": {
+          "type": "category",
+          "settings": {
+            "title": "Bridal",
+            "text": "Statement heirloom looks",
+            "link": "/collections/all?filter.p.tag=bridal"
+          }
+        },
+        "everyday": {
+          "type": "category",
+          "settings": {
+            "title": "Everyday",
+            "text": "Refined daily wear",
+            "link": "/collections/all"
+          }
+        }
+      },
+      "block_order": [
+        "occasion",
+        "bridal",
+        "everyday"
+      ]
     },
     "featured_collection": {
       "type": "featured-collection",
       "settings": {
-        "heading": "Featured products",
+        "kicker": "Curated arrivals",
+        "heading": "Shop the latest heritage edits",
         "collection": "frontpage",
         "products_to_show": 4
       }
+    },
+    "editorial_banner": {
+      "type": "editorial-banner",
+      "settings": {
+        "kicker": "The festive room",
+        "heading": "Crafted sets with matching moments",
+        "text": "Build a complete look with embroidered kameez, coordinated dupatta, and elegant bottoms curated for celebrations.",
+        "button_label": "Explore occasion wear",
+        "button_link": "/collections/all?filter.p.tag=occasion"
+      }
+    },
+    "fabric_story": {
+      "type": "fabric-story",
+      "settings": {
+        "kicker": "Fabric library",
+        "heading": "Choose by touch, drape, and detail"
+      },
+      "blocks": {
+        "jamdani": {
+          "type": "fabric",
+          "settings": {
+            "title": "Jamdani",
+            "text": "Airy woven texture",
+            "link": "/collections/all?filter.p.tag=jamdani"
+          }
+        },
+        "silk": {
+          "type": "fabric",
+          "settings": {
+            "title": "Silk",
+            "text": "Soft festive sheen",
+            "link": "/collections/all?filter.p.tag=silk"
+          }
+        },
+        "muslin": {
+          "type": "fabric",
+          "settings": {
+            "title": "Muslin",
+            "text": "Light everyday ease",
+            "link": "/collections/all?filter.p.tag=muslin"
+          }
+        },
+        "embroidered": {
+          "type": "fabric",
+          "settings": {
+            "title": "Embroidered",
+            "text": "Detailed craft finish",
+            "link": "/collections/all?filter.p.tag=embroidered"
+          }
+        }
+      },
+      "block_order": [
+        "jamdani",
+        "silk",
+        "muslin",
+        "embroidered"
+      ]
+    },
+    "service_strip": {
+      "type": "service-strip",
+      "blocks": {
+        "matching": {
+          "type": "service",
+          "settings": {
+            "title": "Matching sets",
+            "text": "Dupatta and bottom pairings"
+          }
+        },
+        "exchange": {
+          "type": "service",
+          "settings": {
+            "title": "Easy exchange",
+            "text": "Size support after delivery"
+          }
+        },
+        "gift": {
+          "type": "service",
+          "settings": {
+            "title": "Gift ready",
+            "text": "Elegant heritage packaging"
+          }
+        }
+      },
+      "block_order": [
+        "matching",
+        "exchange",
+        "gift"
+      ]
     }
   },
   "order": [
     "hero",
-    "featured_collection"
+    "category_showcase",
+    "featured_collection",
+    "editorial_banner",
+    "fabric_story",
+    "service_strip"
   ]
 }

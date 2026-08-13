@@ -8,22 +8,29 @@
     <a class="product-card__link" href="{{ card_product.url }}">
       <div class="product-card__media">
         {% if card_product.featured_image %}
-          {{ card_product.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '240, 360, 480, 600' }}
+          {{ card_product.featured_image | image_url: width: 700 | image_tag: loading: 'lazy', widths: '260, 420, 560, 700' }}
+        {% else %}
+          {{ 'demo-product.svg' | asset_url | image_tag: alt: card_product.title | escape }}
         {% endif %}
       </div>
 
       <div class="product-card__content">
-        <h3 class="product-card__title">{{ card_product.title }}</h3>
+        <div>
+          <p class="product-card__vendor">{{ card_product.vendor | default: 'ZARIYA' }}</p>
+          <h3 class="product-card__title">{{ card_product.title }}</h3>
+        </div>
 
-        {% if card_product.available %}
-          <span class="product-card__badge">{{ 'sections.product_card.in_stock' | t }}</span>
-        {% else %}
-          <span class="product-card__badge product-card__badge--soldout">{{ 'sections.product_card.sold_out' | t }}</span>
-        {% endif %}
+        <div class="product-card__meta">
+          {% if card_product.available %}
+            <span class="product-card__badge">{{ 'sections.product_card.in_stock' | t }}</span>
+          {% else %}
+            <span class="product-card__badge product-card__badge--soldout">{{ 'sections.product_card.sold_out' | t }}</span>
+          {% endif %}
 
-        {% if show_price %}
-          <p class="product-card__price">{{ card_product.price | money }}</p>
-        {% endif %}
+          {% if show_price %}
+            <p class="product-card__price">{{ card_product.price | money }}</p>
+          {% endif %}
+        </div>
       </div>
     </a>
   </article>

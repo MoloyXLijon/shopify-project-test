@@ -1,16 +1,52 @@
 <section class="section product">
-  <div class="product__media">
-    {% if product.featured_image %}
-      {{ product.featured_image | image_url: width: 1200 | image_tag: loading: 'eager', widths: '400, 700, 1000, 1200' }}
+  <div class="product__gallery">
+    <div class="product__media product__media--featured">
+      {% if product.featured_image %}
+        {{ product.featured_image | image_url: width: 1200 | image_tag: loading: 'eager', widths: '480, 720, 960, 1200' }}
+      {% else %}
+        <div class="product__placeholder">ZARIYA</div>
+      {% endif %}
+    </div>
+
+    {% if product.images.size > 1 %}
+      <div class="product__thumbs">
+        {% for image in product.images limit: 6 %}
+          <a class="product__thumb" href="{{ image | image_url: width: 1200 }}">
+            {{ image | image_url: width: 180 | image_tag: loading: 'lazy', widths: '90, 140, 180' }}
+          </a>
+        {% endfor %}
+      </div>
     {% endif %}
   </div>
 
   <div class="product__info">
+    {% if product.vendor != blank %}
+      <p class="product__vendor">{{ product.vendor }}</p>
+    {% endif %}
     <h1 class="product__title">{{ product.title }}</h1>
-    <p class="product__price">{{ product.price | money }}</p>
+    <p class="product__price">{{ product.selected_or_first_available_variant.price | money }}</p>
 
-    {% form 'product', product %}
+    {% form 'product', product, class: 'product-form' %}
+      {% unless product.has_only_default_variant %}
+        <div class="variant-selectors">
+          {% for option in product.options_with_values %}
+            <label for="Option-{{ section.id }}-{{ forloop.index0 }}">{{ option.name }}</label>
+            <select
+              id="Option-{{ section.id }}-{{ forloop.index0 }}"
+              name="options[{{ option.name | escape }}]"
+            >
+              {% for value in option.values %}
+                <option value="{{ value | escape }}" {% if option.selected_value == value %}selected{% endif %}>
+                  {{ value }}
+                </option>
+              {% endfor %}
+            </select>
+          {% endfor %}
+        </div>
+      {% endunless %}
+
       <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+
       <label for="Quantity-{{ section.id }}">{{ 'products.product.quantity' | t }}</label>
       <input
         class="quantity-input"
@@ -20,7 +56,8 @@
         value="1"
         min="1"
       >
-      <button class="button" type="submit" {% unless product.available %}disabled{% endunless %}>
+
+      <button class="button product-form__button" type="submit" {% unless product.available %}disabled{% endunless %}>
         {% if product.available %}
           {{ 'products.product.add_to_cart' | t }}
         {% else %}
@@ -28,6 +65,12 @@
         {% endif %}
       </button>
     {% endform %}
+
+    <div class="product__badges">
+      <span>Matching dupatta available</span>
+      <span>Easy exchange</span>
+      <span>Heritage finish</span>
+    </div>
 
     {% if product.description != blank %}
       <div class="product__description">

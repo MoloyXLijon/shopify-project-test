@@ -8,6 +8,11 @@
     "cart": "Cart",
     "view_all": "View all"
   },
+  "cart": {
+    "general": {
+      "title": "Shopping cart"
+    }
+  },
   "products": {
     "product": {
       "quantity": "Quantity",

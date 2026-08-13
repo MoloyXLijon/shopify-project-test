@@ -1,0 +1,99 @@
+<section class="section fabric-story">
+  <div class="fabric-story__header">
+    <p class="section-header__kicker">{{ section.settings.kicker }}</p>
+    <h2>{{ section.settings.heading }}</h2>
+  </div>
+
+  <div class="fabric-story__list">
+    {% for block in section.blocks %}
+      <a class="fabric-story__item" href="{{ block.settings.link | default: routes.all_products_collection_url }}" {{ block.shopify_attributes }}>
+        <span>{{ block.settings.title }}</span>
+        <small>{{ block.settings.text }}</small>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Fabric story",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "Fabric library"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Choose by touch, drape, and detail"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "fabric",
+      "name": "Fabric",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Jamdani"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Airy woven texture"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Fabric story",
+      "blocks": [
+        {
+          "type": "fabric",
+          "settings": {
+            "title": "Jamdani",
+            "text": "Airy woven texture",
+            "link": "/collections/all?filter.p.tag=jamdani"
+          }
+        },
+        {
+          "type": "fabric",
+          "settings": {
+            "title": "Silk",
+            "text": "Soft festive sheen",
+            "link": "/collections/all?filter.p.tag=silk"
+          }
+        },
+        {
+          "type": "fabric",
+          "settings": {
+            "title": "Muslin",
+            "text": "Light everyday ease",
+            "link": "/collections/all?filter.p.tag=muslin"
+          }
+        },
+        {
+          "type": "fabric",
+          "settings": {
+            "title": "Embroidered",
+            "text": "Detailed craft finish",
+            "link": "/collections/all?filter.p.tag=embroidered"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

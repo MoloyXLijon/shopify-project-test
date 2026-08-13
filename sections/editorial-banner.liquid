@@ -1,0 +1,67 @@
+<section class="section editorial-banner">
+  <div class="editorial-banner__media">
+    {% if section.settings.image %}
+      {{ section.settings.image | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '480, 760, 1000, 1200' }}
+    {% else %}
+      <span>ZARIYA</span>
+    {% endif %}
+  </div>
+
+  <div class="editorial-banner__content">
+    {% if section.settings.kicker != blank %}
+      <p class="section-header__kicker">{{ section.settings.kicker }}</p>
+    {% endif %}
+    <h2>{{ section.settings.heading }}</h2>
+    <p>{{ section.settings.text }}</p>
+    <a class="button" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">
+      {{ section.settings.button_label }}
+    </a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Editorial banner",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "The festive room"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Crafted sets with matching moments"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Build a complete look with embroidered kameez, coordinated dupatta, and elegant bottoms curated for celebrations."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Explore occasion wear"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Editorial banner"
+    }
+  ]
+}
+{% endschema %}

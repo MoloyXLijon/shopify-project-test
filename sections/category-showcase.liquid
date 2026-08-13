@@ -1,0 +1,111 @@
+<section class="section category-showcase">
+  <div class="section-header">
+    <div>
+      {% if section.settings.kicker != blank %}
+        <p class="section-header__kicker">{{ section.settings.kicker }}</p>
+      {% endif %}
+      {% if section.settings.heading != blank %}
+        <h2>{{ section.settings.heading }}</h2>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="category-showcase__grid">
+    {% for block in section.blocks %}
+      <a class="category-tile" href="{{ block.settings.link | default: routes.all_products_collection_url }}" {{ block.shopify_attributes }}>
+        <span class="category-tile__media">
+          {% if block.settings.image %}
+            {{ block.settings.image | image_url: width: 760 | image_tag: loading: 'lazy', widths: '260, 420, 600, 760' }}
+          {% else %}
+            <span class="category-tile__placeholder">{{ block.settings.title }}</span>
+          {% endif %}
+        </span>
+        <span class="category-tile__content">
+          <span>{{ block.settings.title }}</span>
+          <small>{{ block.settings.text }}</small>
+        </span>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Category showcase",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "Shop by mood"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Heritage edits for every moment"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Occasion"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Festive-ready silhouettes"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Category showcase",
+      "blocks": [
+        {
+          "type": "category",
+          "settings": {
+            "title": "Occasion",
+            "text": "Festive-ready silhouettes",
+            "link": "/collections/all?filter.p.tag=occasion"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "Bridal",
+            "text": "Statement heirloom looks",
+            "link": "/collections/all?filter.p.tag=bridal"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "Everyday",
+            "text": "Refined daily wear",
+            "link": "/collections/all"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

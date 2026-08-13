@@ -3,14 +3,19 @@
   assign products_to_show = section.settings.products_to_show
 %}
 
-<section class="section">
+<section class="section featured-collection">
   <div class="section-header">
-    {% if section.settings.heading != blank %}
-      <h2>{{ section.settings.heading }}</h2>
-    {% endif %}
+    <div>
+      {% if section.settings.kicker != blank %}
+        <p class="section-header__kicker">{{ section.settings.kicker }}</p>
+      {% endif %}
+      {% if section.settings.heading != blank %}
+        <h2>{{ section.settings.heading }}</h2>
+      {% endif %}
+    </div>
 
     {% if selected_collection != blank %}
-      <a href="{{ selected_collection.url }}">{{ 'general.view_all' | t }}</a>
+      <a class="section-header__link" href="{{ selected_collection.url }}">{{ 'general.view_all' | t }}</a>
     {% endif %}
   </div>
 
@@ -33,9 +38,15 @@
   "settings": [
     {
       "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "Curated arrivals"
+    },
+    {
+      "type": "text",
       "id": "heading",
       "label": "Heading",
-      "default": "Featured products"
+      "default": "Shop the latest heritage edits"
     },
     {
       "type": "collection",
