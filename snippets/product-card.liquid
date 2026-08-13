@@ -1,0 +1,30 @@
+{% liquid
+  assign card_product = product
+  assign show_price = show_price | default: true
+%}
+
+{% if card_product != blank %}
+  <article class="product-card">
+    <a class="product-card__link" href="{{ card_product.url }}">
+      <div class="product-card__media">
+        {% if card_product.featured_image %}
+          {{ card_product.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '240, 360, 480, 600' }}
+        {% endif %}
+      </div>
+
+      <div class="product-card__content">
+        <h3 class="product-card__title">{{ card_product.title }}</h3>
+
+        {% if card_product.available %}
+          <span class="product-card__badge">{{ 'sections.product_card.in_stock' | t }}</span>
+        {% else %}
+          <span class="product-card__badge product-card__badge--soldout">{{ 'sections.product_card.sold_out' | t }}</span>
+        {% endif %}
+
+        {% if show_price %}
+          <p class="product-card__price">{{ card_product.price | money }}</p>
+        {% endif %}
+      </div>
+    </a>
+  </article>
+{% endif %}

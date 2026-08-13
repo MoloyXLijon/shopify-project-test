@@ -1,0 +1,29 @@
+{
+  "accessibility": {
+    "skip_to_content": "Skip to content"
+  },
+  "general": {
+    "home": "Home",
+    "shop": "Shop",
+    "cart": "Cart",
+    "view_all": "View all"
+  },
+  "products": {
+    "product": {
+      "quantity": "Quantity",
+      "add_to_cart": "Add to cart",
+      "sold_out": "Sold out"
+    }
+  },
+  "sections": {
+    "product_card": {
+      "name": "Product card",
+      "settings": {
+        "show_price": "Show price"
+      },
+      "in_stock": "In stock",
+      "sold_out": "Sold out",
+      "missing_product": "Product not found"
+    }
+  }
+}
