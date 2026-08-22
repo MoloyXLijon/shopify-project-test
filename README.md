@@ -134,6 +134,10 @@ sections/fabric-story.liquid
 sections/main-product.liquid
 sections/main-collection.liquid
 sections/main-cart.liquid
+sections/page-wishlist.liquid
+sections/page-contact.liquid
+sections/page-about.liquid
+sections/main-search.liquid
 sections/service-strip.liquid
 snippets/product-card.liquid
 config/settings_schema.json
@@ -149,6 +153,10 @@ Most common files to edit:
 - Product page: `sections/main-product.liquid`
 - Collection page and filters: `sections/main-collection.liquid`
 - Cart page and order flow: `sections/main-cart.liquid`
+- Wishlist page: `templates/page.wishlist.json`, `sections/page-wishlist.liquid`
+- Contact page: `templates/page.contact-us.json`, `sections/page-contact.liquid`
+- About page: `templates/page.about-us.json`, `sections/page-about.liquid`
+- Search page: `templates/search.json`, `sections/main-search.liquid`
 - Product card snippet: `snippets/product-card.liquid`
 - CSS and design: `assets/theme.css`
 - Carousel and interaction scripts: `assets/theme.js`
@@ -256,7 +264,39 @@ shopify theme list --store g3nq4x-eu.myshopify.com
 
 The theme editor URL is shown in the terminal after `shopify theme dev` starts.
 
-## 9. Validate with the Shopify Plugin
+## 9. Create Required Shopify Pages
+
+Theme templates do not create Shopify Admin pages automatically. To make these URLs work, create pages in Shopify Admin:
+
+```text
+Online Store > Pages > Add page
+```
+
+Create these pages:
+
+```text
+Title: Wishlist
+Handle: wishlist
+Theme template: wishlist
+
+Title: Contact us
+Handle: contact-us
+Theme template: contact-us
+
+Title: About us
+Handle: about-us
+Theme template: about-us
+```
+
+After saving, these URLs will work:
+
+```text
+/pages/wishlist
+/pages/contact-us
+/pages/about-us
+```
+
+## 10. Validate with the Shopify Plugin
 
 Open the VS Code Chat tab, not the Codex tab.
 
@@ -272,7 +312,7 @@ To validate a specific file:
 Use the Shopify plugin to validate sections/main-product.liquid.
 ```
 
-## 10. Add a New Section
+## 11. Add a New Section
 
 Create a new section file:
 
@@ -309,7 +349,7 @@ Basic section example:
 
 Then add the section to `templates/index.json`.
 
-## 11. Push and Publish the Theme to Shopify
+## 12. Push and Publish the Theme to Shopify
 
 Before pushing, run validation:
 
@@ -360,7 +400,7 @@ If the live website still does not show your changes, check these:
 - Browser cache is not showing an old version
 - `shopify theme dev` local preview is not being confused with the live storefront
 
-## 12. Useful Commands
+## 13. Useful Commands
 
 ```powershell
 shopify version
@@ -374,7 +414,7 @@ shopify theme push --live --allow-live --store g3nq4x-eu.myshopify.com
 shopify auth logout
 ```
 
-## 13. Notes
+## 14. Notes
 
 - VS Code Agent Plugins and Codex Desktop plugins are separate.
 - The Shopify plugin can help with validation and guidance, but Shopify CLI is required for local preview.

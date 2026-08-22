@@ -1,0 +1,17 @@
+{
+  "sections": {
+    "main": {
+      "type": "page-contact",
+      "settings": {
+        "heading": "Contact us",
+        "text": "Need help with sizing, matching dupatta or order support? Send us a message.",
+        "email": "support@zariya.example",
+        "phone": "+880 0000 000000",
+        "address": "ZARIYA Heritage Studio, Dhaka"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

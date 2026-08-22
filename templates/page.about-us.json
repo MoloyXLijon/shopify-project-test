@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "main": {
+      "type": "page-about",
+      "settings": {
+        "heading": "About ZARIYA",
+        "text": "ZARIYA is a heritage wear studio built around refined silhouettes, festive craft, and coordinated pieces for modern celebrations."
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

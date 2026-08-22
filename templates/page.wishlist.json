@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "main": {
+      "type": "page-wishlist",
+      "settings": {
+        "heading": "Your wishlist",
+        "text": "Save the heritage looks you love and return when you are ready to complete the set."
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

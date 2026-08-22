@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-404",
+      "settings": {
+        "heading": "This edit is missing",
+        "text": "The page you are looking for may have moved, or the collection has not been created yet."
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

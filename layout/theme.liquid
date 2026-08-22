@@ -53,6 +53,17 @@
     </main>
 
     <footer class="site-footer">
+      <div class="site-footer__brand">
+        <span class="site-header__logo">ZARIYA</span>
+        <span class="site-header__tagline">Heritage Wear</span>
+      </div>
+      <nav class="site-footer__nav" aria-label="Footer navigation">
+        <a href="/pages/about-us">About us</a>
+        <a href="/pages/contact-us">Contact us</a>
+        <a href="/pages/wishlist">Wishlist</a>
+        <a href="{{ routes.search_url }}">Search</a>
+        <a href="{{ routes.cart_url }}">Cart</a>
+      </nav>
       <p>&copy; {{ 'now' | date: '%Y' }} ZARIYA Heritage Wear</p>
     </footer>
     <script src="{{ 'theme.js' | asset_url }}" defer></script>

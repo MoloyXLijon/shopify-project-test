@@ -1,0 +1,67 @@
+<section class="section search-page">
+  <div class="page-hero__content">
+    <p class="section-header__kicker">Search</p>
+    <h1>Find your next heritage piece</h1>
+    <p>Search by product name, fabric, occasion, color, or collection.</p>
+  </div>
+
+  <form class="search-page__form" action="{{ routes.search_url }}" method="get" role="search">
+    <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="Search ZARIYA..." autocomplete="off">
+    <input type="hidden" name="type" value="product">
+    <button class="button" type="submit">Search</button>
+  </form>
+
+  {% if search.performed %}
+    {% paginate search.results by section.settings.products_per_page %}
+      <div class="section-header">
+        <div>
+          <p class="section-header__kicker">{{ search.results_count }} results</p>
+          <h2>{{ search.terms }}</h2>
+        </div>
+      </div>
+
+      <div class="product-grid">
+        {% for item in search.results %}
+          {% if item.object_type == 'product' %}
+            {% render 'product-card', product: item, show_price: true %}
+          {% endif %}
+        {% else %}
+          <div class="cart-empty">
+            <h2>No results found</h2>
+            <p>Try searching for fabric, occasion, color, or product style.</p>
+            <a class="button" href="{{ routes.all_products_collection_url }}">Browse collection</a>
+          </div>
+        {% endfor %}
+      </div>
+
+      {% if paginate.pages > 1 %}
+        <nav class="pagination" aria-label="Pagination">
+          {% if paginate.previous %}
+            <a href="{{ paginate.previous.url }}">Previous</a>
+          {% endif %}
+          <span>Page {{ paginate.current_page }} of {{ paginate.pages }}</span>
+          {% if paginate.next %}
+            <a href="{{ paginate.next.url }}">Next</a>
+          {% endif %}
+        </nav>
+      {% endif %}
+    {% endpaginate %}
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "Main search",
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "min": 4,
+      "max": 24,
+      "step": 4,
+      "label": "Products per page",
+      "default": 12
+    }
+  ]
+}
+{% endschema %}

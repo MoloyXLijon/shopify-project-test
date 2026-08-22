@@ -1,0 +1,45 @@
+<section class="section about-page">
+  <div class="about-page__intro">
+    <p class="section-header__kicker">Our story</p>
+    <h1>{{ section.settings.heading }}</h1>
+    <p>{{ section.settings.text }}</p>
+  </div>
+
+  <div class="about-page__grid">
+    <div class="about-card">
+      <span>01</span>
+      <h2>Heritage details</h2>
+      <p>Embroidery, drape, and fabric choices are curated to make complete looks feel intentional.</p>
+    </div>
+    <div class="about-card">
+      <span>02</span>
+      <h2>Modern styling</h2>
+      <p>Every piece is presented with pairings so customers can build occasion-ready sets.</p>
+    </div>
+    <div class="about-card">
+      <span>03</span>
+      <h2>Celebration ready</h2>
+      <p>From everyday refinement to bridal moments, the store is shaped for quick discovery.</p>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "About page",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "About ZARIYA"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "ZARIYA is a heritage wear studio built around refined silhouettes, festive craft, and coordinated pieces for modern celebrations."
+    }
+  ]
+}
+{% endschema %}

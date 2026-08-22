@@ -1,0 +1,39 @@
+<section class="section page-hero page-hero--wishlist">
+  <div class="page-hero__content">
+    <p class="section-header__kicker">Saved edits</p>
+    <h1>{{ section.settings.heading }}</h1>
+    <p>{{ section.settings.text }}</p>
+  </div>
+
+  <div class="wishlist-panel">
+    <div class="wishlist-panel__icon">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"></path></svg>
+    </div>
+    <h2>Your wishlist is ready</h2>
+    <p>Wishlist saving needs an app or customer-account integration. Until then, use this page as a polished destination for saved-look messaging.</p>
+    <div class="wishlist-panel__actions">
+      <a class="button" href="{{ routes.all_products_collection_url }}">Browse collection</a>
+      <a class="button button--secondary" href="/pages/contact-us">Ask for styling help</a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Wishlist page",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Your wishlist"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Save the heritage looks you love and return when you are ready to complete the set."
+    }
+  ]
+}
+{% endschema %}
