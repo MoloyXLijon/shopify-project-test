@@ -423,3 +423,148 @@ shopify auth logout
 - Use `shopify theme push` and `shopify theme publish` to update the live store.
 - If the store password is incorrect, the CLI will ask again.
 - Theme development requires a store owner, staff, or collaborator account with theme permissions.
+
+## 15. Send SMS After New Orders
+
+Theme code cannot securely send SMS after checkout. The correct flow is:
+
+```text
+Customer places order
+Shopify creates order
+Shopify sends orders/create webhook
+Your webhook server receives the order
+Webhook server calls your SMS provider API
+Customer receives SMS
+```
+
+This project includes a starter webhook server:
+
+```text
+sms-webhook/server.js
+sms-webhook/.env.example
+```
+
+### Configure the SMS Webhook Server
+
+Copy the example environment file:
+
+```powershell
+cd C:\wamp64\www\all-project\shopify-project-test\sms-webhook
+copy .env.example .env
+```
+
+Edit `.env` with your adaReach credentials:
+
+```text
+PORT=8787
+SHOPIFY_WEBHOOK_SECRET=your_shopify_webhook_secret
+ADAREACH_USERNAME=your_adareach_username
+ADAREACH_PASSWORD=your_adareach_password
+ADAREACH_SENDER_ID=your_approved_sender_id
+ADAREACH_MSG_TYPE=T
+ADAREACH_CONTENT_TYPE=1
+SMS_DRY_RUN=false
+```
+
+Run the server:
+
+```powershell
+node server.js
+```
+
+Health check:
+
+```text
+http://localhost:8787/health
+```
+
+### Make the Webhook Public
+
+Shopify cannot call `localhost` directly. For testing, use a tunnel such as Cloudflare Tunnel or ngrok.
+
+Example public webhook URL:
+
+```text
+https://your-public-url.example/webhooks/orders-create
+```
+
+### Add Webhook in Shopify Admin
+
+In Shopify Admin:
+
+```text
+Settings > Notifications > Webhooks > Create webhook
+```
+
+Use:
+
+```text
+Event: Order creation
+Format: JSON
+URL: https://your-public-url.example/webhooks/orders-create
+```
+
+Save the webhook and copy the webhook secret/signing secret into:
+
+```text
+SHOPIFY_WEBHOOK_SECRET
+```
+
+### adaReach SMS API Details
+
+The webhook server follows the adaReach A2P Bulk SMS API:
+
+Token endpoint:
+
+```text
+POST https://api.mobireach.com.bd/auth/tokens
+```
+
+SMS endpoint:
+
+```text
+POST https://api.mobireach.com.bd/sms/send
+```
+
+SMS payload:
+
+```json
+{
+  "sender": "ZARIYA",
+  "receiver": ["8801XXXXXXXXX"],
+  "content": "SMS text",
+  "msgType": "T",
+  "requestType": "S",
+  "contentType": 1
+}
+```
+
+Configuration:
+
+- `ADAREACH_MSG_TYPE=T` for transactional SMS.
+- `ADAREACH_MSG_TYPE=P` for promotional SMS.
+- `ADAREACH_CONTENT_TYPE=1` for regular text.
+- `ADAREACH_CONTENT_TYPE=2` for Unicode/Bangla SMS.
+- Promotional SMS must follow the allowed promotional time window from the provider.
+
+If you need to change the message text, edit `buildOrderMessage()` in:
+
+```text
+sms-webhook/server.js
+```
+
+### Recommended Testing Steps
+
+1. Keep `SMS_DRY_RUN=true`.
+2. Create a test order in Shopify.
+3. Confirm the webhook server logs the SMS payload.
+4. Set `SMS_DRY_RUN=false`.
+5. Place another test order.
+6. Confirm the phone receives SMS.
+
+### Important Security Notes
+
+- Never put SMS API keys inside theme Liquid, JavaScript, or public assets.
+- Always verify Shopify webhook signatures using `SHOPIFY_WEBHOOK_SECRET`.
+- Host the webhook server on a real server before going live.
+- Make sure checkout collects the customer phone number.
